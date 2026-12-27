@@ -66,7 +66,7 @@ const roster=[
 {index:2,name:'BUNTY',tag:'THE WILD CARD',skin:0xc58b62,shirt:0x29744c,pants:0x25252d,face:'🧑🏽'},
 {index:3,name:'NUSU',tag:'THE FINAL BOSS',skin:0xd09a72,shirt:0x7c2632,pants:0x34313a,face:'👨🏻'}
 ];
-$('#roster').innerHTML=roster.map((f,i)=>'<button class="fighter '+(i===0?'selected':'')+'" data-index="'+i+'"><span class="portrait">'+f.face+'</span><strong>'+f.name+'</strong><small>'+f.tag+'</small></button>').join('');
+$('#roster').innerHTML=roster.map((f,i)=>'<button class="fighter '+(i===0?'selected':'')+'" data-index="'+i+'"><span class="portrait"></span><strong>'+f.name+'</strong><small>'+f.tag+'</small></button>').join('');
 $('#roster').addEventListener('click',e=>{const b=e.target.closest('[data-index]');if(!b)return;selected=+b.dataset.index;document.querySelectorAll('.fighter').forEach(x=>x.classList.toggle('selected',x===b))});
 $('#opponents').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;document.querySelectorAll('#opponents button').forEach(x=>x.classList.toggle('active',x===b))};
 $('#arenas').onclick=e=>{const b=e.target.closest('[data-arena]');if(!b)return;arena=b.dataset.arena;document.querySelectorAll('#arenas button').forEach(x=>x.classList.toggle('active',x===b))};
